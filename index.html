@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pudtan's PET Success Dashboard</title>
+    <!-- Tailwind CSS for rapid, gorgeous styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js for data visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Font Awesome for academic/fun icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Enforcing Times New Roman as requested */
+        body {
+            font-family: 'Times New Roman', Times, serif !important;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+        
+        /* Custom scrollbar for tables */
+        .table-container::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        .table-container::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 4px;
+        }
+        
+        /* Gradient for header */
+        .bg-gradient-academic {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        }
+
+        .card-hover {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <!-- Header Section -->
+    <header class="bg-gradient-academic text-white rounded-2xl p-8 mb-8 shadow-lg flex flex-col md:flex-row items-center justify-between">
+        <div>
+            <h1 class="text-4xl font-bold mb-2"><i class="fas fa-rocket mr-3"></i>Pudtan's English Journey</h1>
+            <p class="text-xl opacity-90">B1 Preliminary (PET) Foundation Roadmap</p>
+        </div>
+        <div class="mt-4 md:mt-0 text-center bg-white/20 backdrop-blur-md rounded-xl p-4">
+            <p class="text-sm uppercase tracking-wider mb-1">Mission Duration</p>
+            <p class="text-2xl font-bold">12 Weeks</p>
+        </div>
+    </header>
+
+    <!-- Top Dashboard Grid: Chart & Insights -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+        
+        <!-- Chart Section -->
+        <div class="bg-white rounded-2xl p-6 shadow-md card-hover lg:col-span-2">
+            <h2 class="text-2xl font-bold text-blue-900 mb-1">Diagnostic Baseline</h2>
+            <p class="text-gray-600 mb-6 italic">Every expert was once a beginner. Here is our starting point!</p>
+            <div class="relative h-64 w-full">
+                <canvas id="diagnosticChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Key Insights & Ecosystem Section -->
+        <div class="flex flex-col gap-6">
+            <!-- Strengths Card -->
+            <div class="bg-white rounded-2xl p-6 shadow-md border-l-4 border-green-500 card-hover">
+                <h3 class="text-xl font-bold text-green-700 mb-2"><i class="fas fa-star mr-2"></i>Superpowers</h3>
+                <ul class="list-disc pl-5 text-gray-700 space-y-2">
+                    <li><strong>Great Expression:</strong> Your writing shows amazing personality and humor!</li>
+                    <li><strong>Idea Generation:</strong> You easily come up with ideas for emails and stories.</li>
+                </ul>
+            </div>
+
+            <!-- Focus Areas Card -->
+            <div class="bg-white rounded-2xl p-6 shadow-md border-l-4 border-amber-500 card-hover">
+                <h3 class="text-xl font-bold text-amber-700 mb-2"><i class="fas fa-bullseye mr-2"></i>Focus Areas</h3>
+                <ul class="list-disc pl-5 text-gray-700 space-y-2">
+                    <li><strong>Reading Stamina:</strong> Building the energy to read longer texts.</li>
+                    <li><strong>Grammar Mechanics:</strong> Mastering capital letters and sentence stops.</li>
+                </ul>
+            </div>
+
+            <!-- Tech Tools Integration -->
+            <div class="bg-blue-50 rounded-2xl p-6 shadow-md border border-blue-100 card-hover">
+                <h3 class="text-xl font-bold text-blue-800 mb-3"><i class="fas fa-laptop-code mr-2"></i>Mission Control</h3>
+                <div class="space-y-3">
+                    <div class="flex items-center bg-white p-2 rounded shadow-sm">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Google_Classroom_Logo.png/120px-Google_Classroom_Logo.png" alt="Google Classroom" class="w-8 h-8 mr-3">
+                        <span class="font-bold text-sm">Google Classroom: Weekly Quizzes</span>
+                    </div>
+                    <div class="flex items-center bg-white p-2 rounded shadow-sm">
+                        <i class="fas fa-book-open text-blue-500 text-2xl mr-3 ml-1 w-8 text-center"></i>
+                        <span class="font-bold text-sm">NotebookLM: Reading Summaries</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 12-Week Roadmap Table -->
+    <div class="bg-white rounded-2xl p-6 shadow-md mb-8">
+        <h2 class="text-3xl font-bold text-blue-900 mb-2"><i class="fas fa-map-marked-alt mr-3"></i>The 12-Week Master Plan</h2>
+        <p class="text-gray-600 mb-6 italic">1.5 hours per week. Small steps lead to massive leaps.</p>
+        
+        <div class="overflow-x-auto table-container">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-blue-900 text-white">
+                        <th class="p-4 rounded-tl-lg font-bold">Week</th>
+                        <th class="p-4 font-bold">Core Focus</th>
+                        <th class="p-4 font-bold">Skill Building (45 mins)</th>
+                        <th class="p-4 rounded-tr-lg font-bold">Applied Practice (45 mins)</th>
+                    </tr>
+                </thead>
+                <tbody class="text-gray-800">
+                    <!-- Phase 1 -->
+                    <tr class="border-b hover:bg-blue-50 transition-colors">
+                        <td class="p-4 font-bold text-blue-600">Week 1</td>
+                        <td class="p-4 font-semibold"><i class="fas fa-sign mr-2 text-gray-500"></i>Signs & Notices</td>
+                        <td class="p-4">Introduce paraphrasing. Match common environmental signs to their meanings.</td>
+                        <td class="p-4">Practice with A2/B1 level signs. Focus on eliminating distractor options.</td>
+                    </tr>
+                    <tr class="border-b hover:bg-blue-50 transition-colors bg-gray-50">
+                        <td class="p-4 font-bold text-blue-600">Week 2</td>
+                        <td class="p-4 font-semibold"><i class="fas fa-search mr-2 text-gray-500"></i>Scanning Skills</td>
+                        <td class="p-4">Teach "Scanning." Highlight key requirements in a person's profile before reading.</td>
+                        <td class="p-4">Provide 3 profiles and 5 texts. Practice underlining matching keywords.</td>
+                    </tr>
+                    <tr class="border-b hover:bg-blue-50 transition-colors">
+                        <td class="p-4 font-bold text-blue-600">Week 3</td>
+                        <td class="p-4 font-semibold"><i class="fas fa-link mr-2 text-gray-500"></i>Grammar Links</td>
+                        <td class="p-4">Review basic prepositions and linking words (and, but, so, because).</td>
+                        <td class="p-4">Fill-in-the-blank worksheet (scaffolding for Part 6 Open Cloze).</td>
+                    </tr>
+                    <tr class="border-b hover:bg-blue-50 transition-colors border-b-4 border-blue-200 bg-gray-50">
+                        <td class="p-4 font-bold text-blue-600">Week 4</td>
+                        <td class="p-4 font-semibold"><i class="fas fa-envelope mr-2 text-gray-500"></i>Email Format</td>
+                        <td class="p-4">Deconstruct an informal email. Teach standard greetings and sign-offs.</td>
+                        <td class="p-4">Draft an email response. <strong>Focus: Capital letters & basic punctuation.</strong></td>
+                    </tr>
+
+                    <!-- Phase 2 -->
+                    <tr class="border-b hover:bg-blue-50 transition-colors">
+                        <td class="p-4 font-bold text-blue-600">Week 5</td>
+                        <td class="p-4 font-semibold"><i class="fas fa-newspaper mr-2 text-gray-500"></i>Reading Gist</td>
+                        <td class="p-4">Practice reading for "Gist" (main idea) without stopping for unknown words.</td>
+                        <td class="p-4">Read a short article. Answer 3 broad comprehension questions.</td>
+                    </tr>
+                    <tr class="border-b hover:bg-blue-50 transition-colors bg-gray-50">
+                        <td class="p-4 font-bold text-blue-600">Week 6</td>
+                        <td class="p-4 font-semibold"><i class="fas fa-comment-dots mr-2 text-gray-500"></i>Making Suggestions</td>
+                        <td class="p-4">Teach phrases for suggesting ("How about...", "We could...") and explaining.</td>
+                        <td class="p-4">Rewrite Week 4's email incorporating the new functional language.</td>
+                    </tr>
+                    <tr class="border-b hover:bg-blue-50 transition-colors">
+                        <td class="p-4 font-bold text-blue-600">Week 7</td>
+                        <td class="p-4 font-semibold"><i class="fas fa-puzzle-piece mr-2 text-gray-500"></i>Text Cohesion</td>
+                        <td class="p-4">Focus on referencing pronouns. What do "it," "they," and "this" refer back to?</td>
+                        <td class="p-4">Sentence matching games. Match the beginning of a sentence to its logical end.</td>
+                    </tr>
+                    <tr class="border-b hover:bg-blue-50 transition-colors border-b-4 border-blue-200 bg-gray-50">
+                        <td class="p-4 font-bold text-blue-600">Week 8</td>
+                        <td class="p-4 font-semibold"><i class="fas fa-layer-group mr-2 text-gray-500"></i>Collocations</td>
+                        <td class="p-4">Introduce common vocabulary collocations (e.g., <em>make</em> a decision vs. <em>do</em> homework).</td>
+                        <td class="p-4">Practice a customized multiple-choice cloze with familiar vocabulary.</td>
+                    </tr>
+
+                    <!-- Phase 3 -->
+                    <tr class="border-b hover:bg-blue-50 transition-colors">
+                        <td class="p-4 font-bold text-blue-600">Week 9</td>
+                        <td class="p-4 font-semibold"><i class="fas fa-book mr-2 text-gray-500"></i>Story Sequencing</td>
+                        <td class="p-4">Narrative sequencing. Teach time connectors (First, Then, Suddenly, Finally).</td>
+                        <td class="p-4">Write a 50-word continuation from a given prompt, focusing on clear sequence.</td>
+                    </tr>
+                    <tr class="border-b hover:bg-blue-50 transition-colors bg-gray-50">
+                        <td class="p-4 font-bold text-blue-600">Week 10</td>
+                        <td class="p-4 font-semibold"><i class="fas fa-spell-check mr-2 text-gray-500"></i>Cloze Strategy</td>
+                        <td class="p-4">Strategy: Look at the word before and after the gap to guess the part of speech.</td>
+                        <td class="p-4">Practice a customized open cloze text.</td>
+                    </tr>
+                    <tr class="border-b hover:bg-blue-50 transition-colors">
+                        <td class="p-4 font-bold text-blue-600">Week 11</td>
+                        <td class="p-4 font-semibold"><i class="fas fa-stopwatch mr-2 text-gray-500"></i>Test Stamina</td>
+                        <td class="p-4">Combine Reading Parts 1, 2, and 5 into a mini-test to build focus stamina.</td>
+                        <td class="p-4">Review answers together. Have Pudtan explain <em>why</em> an answer is right or wrong.</td>
+                    </tr>
+                    <tr class="hover:bg-green-50 transition-colors bg-green-50/30">
+                        <td class="p-4 font-bold text-green-700 rounded-bl-lg">Week 12</td>
+                        <td class="p-4 font-semibold text-green-800"><i class="fas fa-trophy mr-2 text-yellow-500"></i>Final Showcase</td>
+                        <td class="p-4 text-green-800">Full Writing Part 1 practice under relaxed, untimed conditions.</td>
+                        <td class="p-4 text-green-800 rounded-br-lg">Teacher review using a simplified 0-5 scale rubric. Celebrate success!</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Script to render the Chart.js Diagnostic Chart -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctx = document.getElementById('diagnosticChart').getContext('2d');
+            
+            // Data extracted from the diagnostic report
+            const data = {
+                labels: ['Part 1: Signs', 'Part 2: Matching', 'Part 3: Long Text', 'Part 4: Gapped Text', 'Part 5: MC Cloze', 'Part 6: Open Cloze'],
+                datasets: [
+                    {
+                        label: 'Pudtan\'s Score',
+                        data: [0, 0, 2, 0, 2, 0],
+                        backgroundColor: 'rgba(59, 130, 246, 0.7)', // Blue
+                        borderColor: 'rgb(37, 99, 235)',
+                        borderWidth: 1,
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Total Possible Score',
+                        data: [5, 5, 5, 5, 6, 6],
+                        backgroundColor: 'rgba(209, 213, 219, 0.4)', // Light Gray
+                        borderColor: 'rgb(156, 163, 175)',
+                        borderWidth: 1,
+                        borderRadius: 4
+                    }
+                ]
+            };
+
+            const config = {
+                type: 'bar',
+                data: data,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                font: {
+                                    family: "'Times New Roman', Times, serif",
+                                    size: 14
+                                }
+                            }
+                        },
+                        tooltip: {
+                            titleFont: { family: "'Times New Roman', Times, serif" },
+                            bodyFont: { family: "'Times New Roman', Times, serif" }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 6,
+                            ticks: {
+                                stepSize: 1,
+                                font: { family: "'Times New Roman', Times, serif" }
+                            },
+                            title: {
+                                display: true,
+                                text: 'Number of Correct Answers',
+                                font: {
+                                    family: "'Times New Roman', Times, serif",
+                                    style: 'italic'
+                                }
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                font: { family: "'Times New Roman', Times, serif" }
+                            }
+                        }
+                    }
+                }
+            };
+
+            new Chart(ctx, config);
+        });
+    </script>
+</body>
+</html>
